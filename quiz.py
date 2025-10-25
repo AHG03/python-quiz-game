@@ -32,7 +32,7 @@ for index, item in enumerate(quiz, 1):
     for option in item[OPTIONS]:
         print(option)
 
-    answer = input("Your answer: ").lower().strip()
+    answer = input("Your answer: ").upper().strip()
 
     if answer == item[ANSWER]:
         cprint("Correct!", "green")
