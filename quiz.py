@@ -1,40 +1,44 @@
 import random
 from termcolor import cprint
 
-score = 0
+QUESTION = "question"
+OPTIONS = "options"
+ANSWER = "answer"
 
 quiz = [
     {
-        "question": "What is the capital of France? ",
-        "options": ["A. Berlin", "B. Madrid", "C. Paris", "D. Rome"],
-        "answer": "C"
+        QUESTION: "What is the capital of France? ",
+        OPTIONS: ["A. Berlin", "B. Madrid", "C. Paris", "D. Rome"],
+        ANSWER: "C"
     },
     {
-        "question": "Which planet is known as the red planet? ",
-        "options": ["A. Earth", "B. Mars", "C. Jupiter", "D. Saturn"],
-        "answer": "B"
+        QUESTION: "Which planet is known as the red planet? ",
+        OPTIONS: ["A. Earth", "B. Mars", "C. Jupiter", "D. Saturn"],
+        ANSWER: "B"
     },
     {
-        "question": "What is the larges ocean on earth? ",
-        "options": ["A. Atlantic", "B. Indian", "C. Arctic", "D. Pacific"],
-        "answer": "D"
+        QUESTION: "What is the larges ocean on earth? ",
+        OPTIONS: ["A. Atlantic", "B. Indian", "C. Arctic", "D. Pacific"],
+        ANSWER: "D"
     }
 ]
 
 random.shuffle(quiz)
 
+score = 0
+
 for index, item in enumerate(quiz, 1):
-    print(f"Question {index}: {item["question"]}")
-    for option in item["options"]:
+    print(f"Question {index}: {item[QUESTION]}")
+    for option in item[OPTIONS]:
         print(option)
 
     answer = input("Your answer: ").lower().strip()
 
-    if answer == item["answer"]:
+    if answer == item[ANSWER]:
         cprint("Correct!", "green")
         score += 1
     else:
-        cprint(f"Wrong! the correct answer is {item['answer']}", "red")
+        cprint(f"Wrong! the correct answer is {item[ANSWER]}", "red")
 
     print()
 
